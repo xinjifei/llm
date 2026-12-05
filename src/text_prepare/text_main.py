@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from text_split import split
+from encode import encode
 
 def text_prepare(source_path:Path, train_proportion:float, context_window_size:int
                     ) -> dict[str, np.ndarray | list[str] | dict]:
@@ -21,8 +22,14 @@ def text_prepare(source_path:Path, train_proportion:float, context_window_size:i
         }
     """
 
+    print("[1]文本与样本")
+
     # 1.1 分割文本
     splited_data = split(train_proportion, source_path, context_window_size)
+    
+
+    #1.2 编码文本
+    encoded_data = encode(splited_data["train_text"],splited_data["test_text"])
 
 
 
