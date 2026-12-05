@@ -7,7 +7,9 @@ authors = [
     { name = "xinjifei", email = "xinjifei@users.noreply.github.com" }
 ]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "numpy>=2.2.6",
+]
 
 [project.scripts]
 llm = "llm:main"
@@ -15,3 +17,6 @@ llm = "llm:main"
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+package = false
