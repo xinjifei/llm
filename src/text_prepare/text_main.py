@@ -5,8 +5,9 @@
 from pathlib import Path
 import numpy as np
 
-from text_split import split
-from encode import encode
+from .text_split import split
+from .text_encode import encode
+from .text_data_pair import data_pair
 
 def text_prepare(source_path:Path, train_proportion:float, context_window_size:int
                     ) -> dict[str, np.ndarray | list[str] | dict]:
@@ -15,9 +16,9 @@ def text_prepare(source_path:Path, train_proportion:float, context_window_size:i
     dict = {
         "train_X": train_X,
         "train_y": train_y,
-        "val_X": val_X,
-        "val_y": val_y,
-        "vocab": vocab,
+        "test_X": test_X,
+        "test_y": test_y,
+        "code_to_text": code_to_text,
         "metadata": metadata
         }
     """
@@ -30,6 +31,26 @@ def text_prepare(source_path:Path, train_proportion:float, context_window_size:i
 
     #1.2 编码文本
     encoded_data = encode(splited_data["train_text"],splited_data["test_text"])
+
+    #1.3 数据对
+    pair_of_data = data_pair(encoded_data["train_code"], encoded_data["test_code"], context_window_size)
+
+    # 组装输出字典
+    text_prepare_output = {
+        "train_x": pair_of_data["train_x"],
+        "train_y": pair_of_data["train_y"],
+        "test_x": pair_of_data["test_x"],
+        "test_y": pair_of_data["test_y"],
+        "code_to_text": encoded_data["code_to_text"],
+        "metadata": {
+            "corpus_source":source_path,
+            "corpus_length":splited_data["corpus_length"],
+            "split_point":splited_data["split_point"],
+            "corpus_hash":splited_data["hash"]
+            }
+        }
+
+    return text_prepare_output
 
 
 

@@ -21,15 +21,19 @@ def split(train_proportion:float,source_file:Path, context_win_size:int) -> dict
     if len(train_text) < minimum_len or len(test_text) < minimum_len:
         raise ValueError("切分后两段文本都必须至少包含：上下文长度 + 1 个字符。当前的长度不对！")
 
+    corpus_length = len(source_text)
+
     dict = {
         "corpus":source_file,
         "split_point":split_point,
         "train_text":train_text,
         "test_text":test_text,
+        "corpus_length":corpus_length,
+        "split_point":split_point,
         "hash":corpus_hash
     }
     print("  [1.1 文本切分]")
-    print(f"    原文：{len(source_text):,} 字符 | 训练：{len(train_text):,} | 验证：{len(test_text):,}")
+    print(f"    原文：{len(corpus_length):,} 字符 | 训练：{len(train_text):,} | 验证：{len(test_text):,}")
     print(f"    训练占比：{train_proportion:.0%} | 上下文长度：{context_win_size} | 切分位置：{split_point:,}")
     print(f"    原文哈希：{corpus_hash[:12]}…")
 
