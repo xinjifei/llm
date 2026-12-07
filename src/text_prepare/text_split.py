@@ -33,7 +33,7 @@ def split(train_proportion:float,source_file:Path, context_win_size:int) -> dict
         "hash":corpus_hash
     }
     print("  [1.1 文本切分]")
-    print(f"    原文：{len(corpus_length):,} 字符 | 训练：{len(train_text):,} | 验证：{len(test_text):,}")
+    print(f"    原文：{corpus_length} 字符 | 训练：{len(train_text):,} | 验证：{len(test_text):,}")
     print(f"    训练占比：{train_proportion:.0%} | 上下文长度：{context_win_size} | 切分位置：{split_point:,}")
     print(f"    原文哈希：{corpus_hash[:12]}…")
 

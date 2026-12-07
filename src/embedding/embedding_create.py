@@ -1,7 +1,7 @@
 """2.1 创建向量表E"""
 import numpy as np
 
-def create(vocab_size:int,dimension:int, init_value:dict) -> np.array:
+def create(vocab_size:int,dimension:int, init_value:dict) -> np.ndarray:
     # 初始化参数
     random_seed = init_value["random_seed"]
     stantard_deviation = init_value["stantard_deviation"]
@@ -9,7 +9,7 @@ def create(vocab_size:int,dimension:int, init_value:dict) -> np.array:
 
     # 初始化表
     rng = np.random.default_rng(random_seed)
-    E = rng.normal(loc=mean,scale=stantard_deviation,size=(vocab_size,embedding_dimension))
+    E = rng.normal(loc=mean,scale=stantard_deviation,size=(vocab_size,dimension))
     
     print("  [2.1 创建向量表]")
     print(f"    维度：{dimension} | 数量：{vocab_size} | 随机种子：{random_seed}")
