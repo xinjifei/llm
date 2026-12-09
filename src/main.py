@@ -6,7 +6,8 @@ import numpy as np
 #1 文本与样本
 from Atext_prepare.text_main import text_prepare
 #2 embedding
-from Bembedding.embedding_main import embedding
+from Bembedding.embedding_main import embedding_embedding
+from Bembedding.embedding_main import embedding_create
 #3 神经网络
 from Cneural_network.neural_main import neural_network_init
 from Cneural_network.neural_main import neural_network_calculate
@@ -32,6 +33,7 @@ NEURAL_INIT = {
     "stantard_deviation":0.1,
     "mean":0}
 
+#+=~-~=+#+=~-~=+#+=~-~=+#+=~-~=+#+=~-~=+#+=~-~=+#+=~-~=+#+=~-~=+
 
 # 1 准备文本与样本
 print("[1]文本与样本")
@@ -39,10 +41,14 @@ text_prepare_output = text_prepare(CORPUS_PATH,TRAIN_PROPORTION,CONTENXT_WINDOW_
 
 # 2 embedding（初始化）
 print("[2]embedding")
-embedding_output = embedding(
-    EMBEDDING_INIT,
-    text_prepare_output["code_to_text"],
+E = embedding_create(
+    len(text_prepare_output["code_to_text"]),
     DIMENSION,
+    EMBEDDING_INIT
+)
+# 2 embedding（检索）
+embedding_output = embedding_embedding(
+    E,
     text_prepare_output["train_x"],
     text_prepare_output["test_x"]
 )
