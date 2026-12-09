@@ -4,9 +4,9 @@ from pathlib import Path
 import numpy as np
 
 #1 文本与样本
-from text_prepare.text_main import text_prepare
+from Atext_prepare.text_main import text_prepare
 #2 embedding
-from embedding.embedding_main import embedding
+from Bembedding.embedding_main import embedding
 
 # 1文本与样本
 CORPUS_PATH = Path("./src/data/corpus.txt")
@@ -33,3 +33,4 @@ embedding_output = embedding(
     text_prepare_output["test_x"]
 )
 
+# 3 神经网络(初始化)
