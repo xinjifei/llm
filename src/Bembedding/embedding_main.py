@@ -8,8 +8,6 @@ import numpy as np
 def embedding(embedding_init:dict, vocab:list, dimension:int,
               train_tokens:np.ndarray, test_tokens:np.ndarray) -> dict[str, np.ndarray]:
 
-    print("[2]embedding")
-
     # 初始化表
     E =  create(len(vocab), dimension, embedding_init)
 

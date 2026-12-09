@@ -7,24 +7,38 @@ import numpy as np
 from Atext_prepare.text_main import text_prepare
 #2 embedding
 from Bembedding.embedding_main import embedding
+#3 神经网络
+from Cneural_network.neural_main import neural_network_init
+from Cneural_network.neural_main import neural_network_calculate
 
-# 1文本与样本
-CORPUS_PATH = Path("./src/data/corpus.txt")
+# 全局配置
 CONTENXT_WINDOW_SIZE = 3
+DIMENSION = 16
+
+# 1 文本与样本
+CORPUS_PATH = Path("./src/data/corpus.txt")
 TRAIN_PROPORTION = 0.6
 
-# 2embedding
+# 2 embedding
 EMBEDDING_INIT = {
     "random_seed":1,
     "stantard_deviation":0.1,
     "mean":0}
-DIMENSION = 16
+
+# 3 神经网络
+HIDDEN_LAYERRS_NEURAL_NUM = [32]
+NEURAL_INIT = {
+    "random_seed":1,
+    "stantard_deviation":0.1,
+    "mean":0}
 
 
 # 1 准备文本与样本
+print("[1]文本与样本")
 text_prepare_output = text_prepare(CORPUS_PATH,TRAIN_PROPORTION,CONTENXT_WINDOW_SIZE)
 
 # 2 embedding（初始化）
+print("[2]embedding")
 embedding_output = embedding(
     EMBEDDING_INIT,
     text_prepare_output["code_to_text"],
@@ -34,3 +48,15 @@ embedding_output = embedding(
 )
 
 # 3 神经网络(初始化)
+print("[3]神经网络")
+neural_input_dimension = CONTENXT_WINDOW_SIZE * DIMENSION
+neural_output_dimension = len(text_prepare_output["code_to_text"])
+neural_init_config = {
+        "hidden_layers_neural_num":HIDDEN_LAYERRS_NEURAL_NUM,
+        "input_dimension":neural_input_dimension,
+        "output_demension":neural_output_dimension,
+        "random_config":NEURAL_INIT
+    }
+
+matrices, biases = neural_network_init(neural_init_config)
+

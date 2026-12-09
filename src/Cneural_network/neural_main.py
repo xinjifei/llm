@@ -4,18 +4,21 @@ from .neural_calculate import calculate
 
 import numpy as np
 
-def neural_network(input_vector:np.ndarray,init_config:dict|None=None,) -> np.ndarray:
-    if init_config is not None:
-        # 初始化网络矩阵列表
-        matrices, biases = init(init_config)
+def neural_network_init(init_config:dict,) -> tuple[list[np.ndarray], list[np.ndarray]]:
+    # 初始化神经网络
+    matrices, biases = init(init_config)
+    return matrices, biases
 
-    
+def neural_network_calculate(input_vector:np.ndarray,matrices:np.ndarray,biases:np.ndarray) -> np.ndarray:
+    # 计算
+    output_vector = calculate(input_vector,matrices,biases)
+    return output_vector
 
 
 if __name__ == "__main__":
     init_config = {
         "hidden_layers_neural_num":[8,4],
-        "input_dimension":16,
+        "input_dimension":3,
         "output_demension":8,
         "random_config":{
             "random_seed":2,
@@ -23,3 +26,8 @@ if __name__ == "__main__":
             "mean":0
         }
     }
+
+    matrices, biases = neural_network_init(init_config)
+    test_input_vector = np.array([0.4,2,-1])
+    calculate(test_input_vector,matrices,biases)
+

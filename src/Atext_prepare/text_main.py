@@ -23,8 +23,6 @@ def text_prepare(source_path:Path, train_proportion:float, context_window_size:i
         }
     """
 
-    print("[1]文本与样本")
-
     # 1.1 分割文本
     splited_data = split(train_proportion, source_path, context_window_size)
     
