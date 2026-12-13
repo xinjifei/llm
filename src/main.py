@@ -19,7 +19,7 @@ TRAIN_WINDOW_SIZE = 32
 
 # 1 文本与样本
 CORPUS_PATH = Path("./src/data/corpus.txt")
-TRAIN_PROPORTION = 0.6
+TRAIN_PROPORTION = 0.8
 
 # 2 embedding
 EMBEDDING_INIT = {
@@ -68,12 +68,12 @@ neural_init_config = {
 matrices, biases = neural_network_init(neural_init_config)
 
 # 3 神经网络（计算；前向部分，所以不涉及训练循环）
-scores = []
+logits = []
 for sample in embedding_output["train_vector"][:TRAIN_WINDOW_SIZE]:
     input_vector = sample.flatten()
     score = neural_network_calculate(input_vector,matrices,biases)
-    scores.append(score)
-scores = np.array(scores)
-print(scores.shape)
+    logits.append(score)
+logits = np.array(logits)
+print(logits.shape)
 
 
