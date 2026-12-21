@@ -88,7 +88,7 @@ print("[4]交叉熵、loss对分数的梯度")
 # 交叉熵、one-hot矩阵、softmax
 loss, Y, probs = ProbabilityLoss(logits,text_prepare_output["train_y"][:TRAIN_WINDOW_SIZE])
 #梯度
-g_loss_logits = G_loss_logits(probs, Y)
+g_loss_logits = G_Loss_Logits(probs, Y)
 
 
 
