@@ -11,6 +11,9 @@ from Bembedding.embedding_main import embedding_create
 #3 神经网络
 from Cneural_network.neural_main import neural_network_init
 from Cneural_network.neural_main import neural_network_calculate
+# 4交叉熵、梯度
+from Dprobability_and_loss.ProbabilityAndLoss_main import ProbabilityLoss
+from Dprobability_and_loss.ProbabilityAndLoss_main import G_Loss_Logits
 
 # 全局配置
 CONTENXT_WINDOW_SIZE = 3
@@ -41,6 +44,7 @@ print("[1]文本与样本")
 text_prepare_output = text_prepare(CORPUS_PATH,TRAIN_PROPORTION,CONTENXT_WINDOW_SIZE)
 
 # 2 embedding（初始化）
+print("\n" + "-" * 50 + "\n")
 print("[2]embedding")
 E = embedding_create(
     len(text_prepare_output["code_to_text"]),
@@ -55,6 +59,7 @@ embedding_output = embedding_embedding(
 )
 
 # 3 神经网络(初始化)
+print("\n" + "-" * 50 + "\n")
 print("[3]神经网络")
 neural_input_dimension = CONTENXT_WINDOW_SIZE * DIMENSION
 neural_output_dimension = len(text_prepare_output["code_to_text"])
@@ -68,12 +73,23 @@ neural_init_config = {
 matrices, biases = neural_network_init(neural_init_config)
 
 # 3 神经网络（计算；前向部分，所以不涉及训练循环）
+print("\n  [3.2]神经网络计算")
 logits = []
 for sample in embedding_output["train_vector"][:TRAIN_WINDOW_SIZE]:
     input_vector = sample.flatten()
-    score = neural_network_calculate(input_vector,matrices,biases)
+    score = neural_network_calculate(input_vector,matrices,biases,False)
     logits.append(score)
 logits = np.array(logits)
-print(logits.shape)
+print(f"    样本数量 = {TRAIN_WINDOW_SIZE}")
+
+# 4 交叉熵、loss对分数的梯度
+print("\n" + "-" * 50 + "\n")
+print("[4]交叉熵、loss对分数的梯度")
+# 交叉熵、one-hot矩阵、softmax
+loss, Y, probs = ProbabilityLoss(logits,text_prepare_output["train_y"][:TRAIN_WINDOW_SIZE])
+#梯度
+g_loss_logits = G_loss_logits(probs, Y)
+
+
 
 

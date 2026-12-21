@@ -24,6 +24,10 @@ def probability(logits:np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     log_probs = np.array(log_probs)
     probs = np.array(probs)
 
+    print("\n  [4.1 概率与对数概率]")
+    print(f"    样本数量,候选数量：{probs.shape}")
+    print(f"    每行概率和范围：{probs.sum(axis=1).min():.6f} ~ {probs.sum(axis=1).max():.6f}")
+
     return log_probs, probs
 
 
@@ -34,7 +38,5 @@ if __name__ == "__main__":
     ], dtype=np.float64)
     
     log_probs, probs = probability(logits)
-    print(log_probs)
-    print(probs)
         
 

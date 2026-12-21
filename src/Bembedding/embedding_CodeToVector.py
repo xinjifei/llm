@@ -14,7 +14,7 @@ def CodeToVector(E:np.ndarray, tokens:np.ndarray) -> np.ndarray:
 
     vector_arr = np.array(vector_list)
 
-    print("  [2.2 token转向量]")
+    print("\n  [2.2 token转向量]")
     print(f"    数量,上下文窗口,维度：{vector_arr.shape}")
 
     return vector_arr

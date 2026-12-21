@@ -23,7 +23,7 @@ def data_pair(train_data:np.ndarray, test_data:np.ndarray, context_window_size:i
     train_x, train_y = slide(train_data, context_window_size)
     test_x, test_y = slide(test_data, context_window_size)
 
-    print(f"  [1.3] 数据对")
+    print(f"\n  [1.3] 数据对")
     print(f"    训练集上下文示例(前8项)：\n{train_x[0:8]}")
     print(f"    训练集目标示例(前8项)：\n{train_y[0:8]}")
 

@@ -11,7 +11,7 @@ def create(vocab_size:int,dimension:int, init_value:dict) -> np.ndarray:
     rng = np.random.default_rng(random_seed)
     E = rng.normal(loc=mean,scale=stantard_deviation,size=(vocab_size,dimension))
     
-    print("  [2.1 创建向量表]")
+    print("\n  [2.1 创建向量表]")
     print(f"  初始化参数：标准差：{stantard_deviation} | 均值：{mean} | 随机种子：{random_seed}")
     print(f"             维度：{dimension}|数量：{vocab_size}")
 

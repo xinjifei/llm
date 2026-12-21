@@ -14,9 +14,9 @@ def init(init_config:dict) -> tuple[list[np.ndarray], list[np.ndarray]]:
 
     rng = np.random.default_rng(random_seed)
     
-    print("  [3.1 创建隐藏层矩阵]")
-    print(f"  初始化参数：标准差：{stantard_deviation} | 均值：{mean} | 随机种子：{random_seed}")
-    print(f"             输入维度：{input_dimension}|输出维度：{output_dimension}|隐藏层数量：{len(hidden_layers_neural_num)}")
+    print("\n  [3.1 网络初始化]")
+    print(f"    标准差：{stantard_deviation} | 均值：{mean} | 随机种子：{random_seed}")
+    print(f"    输入维度：{input_dimension} | 输出维度：{output_dimension} | 隐藏层数量：{len(hidden_layers_neural_num)}")
     
     # 创建单层矩阵
     def create_matrix(input_dim, output_dim):
@@ -26,8 +26,6 @@ def init(init_config:dict) -> tuple[list[np.ndarray], list[np.ndarray]]:
         
         W = rng.normal(loc=mean,scale=stantard_deviation,size=(input_dim,output_dim))
 
-        print(f"      输入向量维度,神经元数量：{W.shape}")
-
         return W
 
     # 建隐藏层矩阵
@@ -36,19 +34,19 @@ def init(init_config:dict) -> tuple[list[np.ndarray], list[np.ndarray]]:
     input_dim = input_dimension
     coun = 1
     for neural_num in hidden_layers_neural_num:
-        print(f"    第 {coun} 隐藏层矩阵")
         W = create_matrix(input_dim, neural_num)
         bias = np.zeros(neural_num)
+        print(f"    隐藏层 {coun}：权重 {W.shape} | 偏置 {bias.shape}")
         biases.append(bias)
         matrices.append(W)
         input_dim = W.shape[1]
         coun += 1
 
     # 建输出层矩阵
-    print(f"    输出层矩阵")
     output_layer_matrix = create_matrix(input_dim, output_dimension)
     matrices.append(output_layer_matrix)
     biases.append(np.zeros(output_dimension))
+    print(f"    输出层：权重 {output_layer_matrix.shape} | 偏置 {biases[-1].shape}")
 
     return matrices, biases
 

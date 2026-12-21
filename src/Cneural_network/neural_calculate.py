@@ -2,9 +2,11 @@
 import numpy as np
 
 
-def calculate(input_vector:np.ndarray,matrices:list,biases:list) -> np.ndarray:
+def calculate(input_vector:np.ndarray,matrices:list,biases:list,show_details:bool=True) -> np.ndarray:
 
-    print(f"  [3.2] 神经网络计算")
+    if show_details:
+        print("\n  [3.2 网络前向计算]")
+        print(f"    单窗口输入形状：{input_vector.shape}")
 
     coun = 1
     input_vec = input_vector
@@ -12,10 +14,12 @@ def calculate(input_vector:np.ndarray,matrices:list,biases:list) -> np.ndarray:
         # 输出层不加激活函数
         if coun == len(biases):
             input_vec = input_vec @ matrix + bias
-            print(f"    x @ W_{coun} + b_{coun}")
+            if show_details:
+                print(f"    输出层：x @ W_{coun} + b_{coun} → {input_vec.shape}")
         else:
             input_vec = np.tanh(input_vec @ matrix + bias)
-            print(f"    tanh(x @ W_{coun} + b_{coun})")
+            if show_details:
+                print(f"    隐藏层 {coun}：tanh(x @ W_{coun} + b_{coun}) → {input_vec.shape}")
         coun += 1
     result_vector = input_vec
 

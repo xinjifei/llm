@@ -28,7 +28,7 @@ def encode(train_text:str, test_text:str)-> dict[str, list[str] | dict[str, int]
     train_code = np.array(code(train_text), dtype=np.int64)
     test_code = np.array(code(test_text), dtype=np.int64)
             
-    print("  [1.2 字符编码]")
+    print("\n  [1.2 字符编码]")
     print(f"    词表：{len(code_to_text):,} 项（含 <UNK>）| 编号类型：{train_code.dtype}")
     print(f"    训练：{train_code.size:,} 个编号 | 验证：{test_code.size:,} | 验证未知字符：{np.count_nonzero(test_code == 0):,}")
     print(f"    词表示例（前 8 项）：{code_to_text[:8]}")

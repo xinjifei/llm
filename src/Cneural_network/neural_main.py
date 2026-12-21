@@ -9,9 +9,9 @@ def neural_network_init(init_config:dict,) -> tuple[list[np.ndarray], list[np.nd
     matrices, biases = init(init_config)
     return matrices, biases
 
-def neural_network_calculate(input_vector:np.ndarray,matrices:np.ndarray,biases:np.ndarray) -> np.ndarray:
+def neural_network_calculate(input_vector:np.ndarray,matrices:list[np.ndarray],biases:list[np.ndarray],show_details:bool=True) -> np.ndarray:
     # 计算
-    output_vector = calculate(input_vector,matrices,biases)
+    output_vector = calculate(input_vector,matrices,biases,show_details)
     return output_vector
 
 
