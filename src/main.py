@@ -11,6 +11,7 @@ from Bembedding.embedding_main import embedding_create
 #3 神经网络
 from Cneural_network.neural_main import neural_network_init
 from Cneural_network.neural_main import neural_network_calculate
+from Cneural_network.neural_main import G_Loss_neural_parameter
 # 4交叉熵、梯度
 from Dprobability_and_loss.ProbabilityAndLoss_main import ProbabilityLoss
 from Dprobability_and_loss.ProbabilityAndLoss_main import G_Loss_Logits
@@ -31,7 +32,7 @@ EMBEDDING_INIT = {
     "mean":0}
 
 # 3 神经网络
-HIDDEN_LAYERRS_NEURAL_NUM = [32]
+HIDDEN_LAYERRS_NEURAL_NUM = [32] # 可以多层，多层就写多个int，一个代表一层隐藏层神经元数量
 NEURAL_INIT = {
     "random_seed":1,
     "stantard_deviation":0.1,
@@ -74,12 +75,16 @@ matrices, biases = neural_network_init(neural_init_config)
 
 # 3 神经网络（计算；前向部分，所以不涉及训练循环）
 print("\n  [3.2]神经网络计算")
-logits = []
+input_vectors = []
 for sample in embedding_output["train_vector"][:TRAIN_WINDOW_SIZE]:
-    input_vector = sample.flatten()
-    score = neural_network_calculate(input_vector,matrices,biases,False)
-    logits.append(score)
-logits = np.array(logits)
+    input_vectors.append(sample.flatten())
+input_vectors = np.array(input_vectors)
+logits ,activations= neural_network_calculate(input_vectors, matrices, biases, False)
+
+cun = 0
+for i in activations:
+    print(f"    第{cun}层激活值：{i.shape}")
+    cun += 1
 print(f"    样本数量 = {TRAIN_WINDOW_SIZE}")
 
 # 4 交叉熵、loss对分数的梯度
@@ -89,6 +94,11 @@ print("[4]交叉熵、loss对分数的梯度")
 loss, Y, probs = ProbabilityLoss(logits,text_prepare_output["train_y"][:TRAIN_WINDOW_SIZE])
 #梯度
 g_loss_logits = G_Loss_Logits(probs, Y)
+
+# 3.3 Loss对输出层参数以及隐藏层激活值梯度
+print("[3]神经网络")
+print("  [3.3] Loss对输出层参数以及隐藏层激活值梯度")
+G_Loss_neural_parameter(g_loss_logits, matrices, activations)
 
 
 
