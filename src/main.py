@@ -11,7 +11,7 @@ from Bembedding.embedding_main import embedding_create
 #3 神经网络
 from Cneural_network.neural_main import neural_network_init
 from Cneural_network.neural_main import neural_network_calculate
-from Cneural_network.neural_main import G_Loss_neural_parameter
+from Cneural_network.neural_main import G_Loss_neurals
 # 4交叉熵、梯度
 from Dprobability_and_loss.ProbabilityAndLoss_main import ProbabilityLoss
 from Dprobability_and_loss.ProbabilityAndLoss_main import G_Loss_Logits
@@ -95,11 +95,10 @@ loss, Y, probs = ProbabilityLoss(logits,text_prepare_output["train_y"][:TRAIN_WI
 #梯度
 g_loss_logits = G_Loss_Logits(probs, Y)
 
-# 3.3 Loss对输出层参数以及隐藏层激活值梯度
-print("[3]神经网络")
-print("  [3.3] Loss对输出层参数以及隐藏层激活值梯度")
-G_Loss_neural_parameter(g_loss_logits, matrices, activations)
-
-
+# 3.3 神经网络梯度（从dL/ds到dL/dA_inputLayer）
+print("\n" + "-" * 50 + "\n")
+print("[3] 神经网络反向传播")
+g_Loss_weights, g_Loss_biases, D = \
+G_Loss_neurals(g_loss_logits, matrices, activations)
 
 
