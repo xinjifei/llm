@@ -8,6 +8,7 @@ from Atext_prepare.text_main import text_prepare
 #2 embedding
 from Bembedding.embedding_main import embedding_embedding
 from Bembedding.embedding_main import embedding_create
+from Bembedding.embedding_main import G_Loss_Enbedding
 #3 神经网络
 from Cneural_network.neural_main import neural_network_init
 from Cneural_network.neural_main import neural_network_calculate
@@ -100,5 +101,12 @@ print("\n" + "-" * 50 + "\n")
 print("[3] 神经网络反向传播")
 g_Loss_weights, g_Loss_biases, D = \
 G_Loss_neurals(g_loss_logits, matrices, activations)
+
+# 2.3 embedding梯度
+print("\n" + "-" * 50 + "\n")
+print("[2] Embedding 反向传播")
+train_token_index = text_prepare_output["train_x"][:TRAIN_WINDOW_SIZE]
+code_to_text = text_prepare_output["code_to_text"]
+g_loss_embedding = G_Loss_Enbedding(D, train_token_index, code_to_text)
 
 

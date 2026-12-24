@@ -35,7 +35,7 @@ def text_prepare(source_path:Path, train_proportion:float, context_window_size:i
 
     # 组装输出字典
     text_prepare_output = {
-        "train_x": pair_of_data["train_x"],
+        "train_x": pair_of_data["train_x"], # token形态
         "train_y": pair_of_data["train_y"],
         "test_x": pair_of_data["test_x"],
         "test_y": pair_of_data["test_y"],
