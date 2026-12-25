@@ -21,7 +21,7 @@ def embedding_embedding(E:np.ndarray, train_tokens:np.ndarray,
     return embedding_output
 
 # 2.3 Loss对embedding表的梯度
-def G_Loss_Enbedding(G_outputLayers_activations:np.ndarray, trainX_index:np.ndarray, code_to_text:list) -> np.ndarray:
+def G_Loss_Enbedding(G_outputLayers_activations:np.ndarray, trainX_index:np.ndarray, code_len:int) -> np.ndarray:
     batch = G_outputLayers_activations.shape[0]
     context_window_size = trainX_index.shape[1]
     dimension = G_outputLayers_activations.shape[1] // context_window_size
@@ -31,7 +31,7 @@ def G_Loss_Enbedding(G_outputLayers_activations:np.ndarray, trainX_index:np.ndar
         batch, context_window_size, dimension
     )
     # 全零矩阵(默认导数是0)
-    G_e_shape = tuple([len(code_to_text), G_activations.shape[2]])
+    G_e_shape = tuple([code_len, G_activations.shape[2]])
     G_e = np.zeros(G_e_shape, float)
     # 叠加
     np.add.at(G_e, trainX_index, G_activations)
